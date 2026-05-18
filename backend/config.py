@@ -9,22 +9,26 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # ── Base de datos MySQL ──────────────────────────────────────
-    MYSQL_HOST:     str = os.getenv("MYSQL_HOST",     "localhost")
+    MYSQL_HOST:     str = "localhost"
     MYSQL_PORT:     int = int(os.getenv("MYSQL_PORT", "3306"))
-    MYSQL_USER:     str = os.getenv("MYSQL_USER",     "root")
+    MYSQL_USER:     str = os.getenv("MYSQL_USER", "root")
     MYSQL_PASSWORD: str = os.getenv("MYSQL_PASSWORD", "root")
-    MYSQL_DB:       str = os.getenv("MYSQL_DB",       "inventario_db")
+    MYSQL_DB:       str = os.getenv("MYSQL_DB", "inventario_db")
 
     # ── JWT ──────────────────────────────────────────────────────
-    SECRET_KEY:        str = os.getenv("SECRET_KEY", "cambia_esta_clave_en_produccion_min_32_chars")
-    ALGORITHM:         str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440   # 24 horas
+    SECRET_KEY: str = os.getenv(
+        "SECRET_KEY",
+        "cambia_esta_clave_en_produccion_min_32_chars"
+    )
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440  # 24 horas
 
     # ── App ──────────────────────────────────────────────────────
-    APP_NAME:    str = "SistemaInventario Pro API"
+    APP_NAME: str = "SistemaInventario Pro API"
     APP_VERSION: str = "1.0.0"
-    DEBUG:       bool = os.getenv("DEBUG", "true").lower() == "true"
+    DEBUG: bool = os.getenv("DEBUG", "true").lower() == "true"
 
+    # ✅ URL ASINCRONA (la que usa FastAPI)
     @property
     def DATABASE_URL(self) -> str:
         return (
@@ -33,6 +37,7 @@ class Settings(BaseSettings):
             f"?charset=utf8mb4"
         )
 
+    # ✅ URL SINCRONA (opcional)
     @property
     def DATABASE_URL_SYNC(self) -> str:
         return (
